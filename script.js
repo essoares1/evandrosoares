@@ -83,9 +83,11 @@ emailButton.addEventListener("click", () => {
   const data = getFormData();
 
   if (!validate(data)) {
-    formNote.textContent = "Preencha todos os campos e confirme a autorização de contato antes de enviar por e-mail.";
+    formNote.textContent = "Preencha todos os campos e confirme a autorização de contato antes de abrir o e-mail.";
     return;
   }
 
+  localStorage.setItem("consultaJuridicaLead", JSON.stringify({ ...data, createdAt: new Date().toISOString() }));
   window.location.href = emailLink(buildMessage(data));
+  formNote.textContent = "Abrindo o aplicativo de e-mail do visitante. Se nada abrir, verifique se há um app de e-mail configurado.";
 });
