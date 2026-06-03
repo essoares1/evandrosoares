@@ -1,1075 +1,269 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Consulta Jurídica Estratégica | Evandro Soares</title>
-  <meta name="description" content="Consultoria e consulta jurídica em Direito Administrativo, Regulatório e Contencioso Cível. Atendimento com foco em clareza, estratégia e execução." />
-  <meta name="theme-color" content="#0B1220" />
-  <style>
-    :root{
-      --bg:#0B1220;
-      --card: rgba(255,255,255,.06);
-      --card2: rgba(255,255,255,.08);
-      --text:#ECF3FF;
-      --muted: rgba(236,243,255,.72);
-      --muted2: rgba(236,243,255,.55);
-      --line: rgba(236,243,255,.12);
-      --accent:#7CFFB2;
-      --accent2:#72C7FF;
-      --warn:#FFD36A;
-      --danger:#FF6B6B;
-      --shadow: 0 18px 55px rgba(0,0,0,.45);
-      --shadow2: 0 10px 30px rgba(0,0,0,.35);
-      --radius: 16px;
-      --radius2: 22px;
-      --maxw: 1120px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: var(--sans);
-      color: var(--text);
-      background:
-        radial-gradient(1200px 700px at 15% -10%, rgba(114,199,255,.22), transparent 60%),
-        radial-gradient(1000px 600px at 90% 0%, rgba(124,255,178,.18), transparent 60%),
-        radial-gradient(900px 600px at 50% 115%, rgba(255,211,106,.12), transparent 65%),
-        linear-gradient(180deg, #070B14 0%, #0B1220 45%, #070B14 100%);
-      overflow-x:hidden;
-    }
-    a{color:inherit; text-decoration:none}
-    .container{width:min(var(--maxw), calc(100% - 40px)); margin:0 auto}
-    .topbar{
-      position: sticky; top:0; z-index:999;
-      backdrop-filter: blur(14px);
-      background: rgba(7,11,20,.55);
-      border-bottom: 1px solid var(--line);
-    }
-    .topbar-inner{
-      display:flex; align-items:center; justify-content:space-between;
-      padding: 14px 0;
-      gap:14px;
-    }
-    .brand{
-      display:flex; align-items:center; gap:12px;
-      min-width: 220px;
-    }
-    .brand-badge{
-      width:42px; height:42px; border-radius: 12px;
-      background: linear-gradient(135deg, rgba(124,255,178,.22), rgba(114,199,255,.18));
-      border:1px solid rgba(236,243,255,.14);
-      box-shadow: var(--shadow2);
-      display:grid; place-items:center;
-      letter-spacing:.4px;
-      font-weight: 800;
-    }
-    .brand h1{
-      font-size: 14px;
-      margin:0;
-      line-height: 1.15;
-      letter-spacing:.2px;
-    }
-    .brand small{
-      display:block;
-      color: var(--muted2);
-      font-size: 12px;
-      margin-top: 2px;
-      font-weight: 500;
-    }
-    nav{
-      display:flex; gap:16px; align-items:center;
-      flex-wrap:wrap; justify-content:flex-end;
-    }
-    nav a{
-      font-size: 13px;
-      color: var(--muted);
-      padding: 8px 10px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      transition: .18s ease;
-      white-space:nowrap;
-    }
-    nav a:hover{
-      border-color: rgba(236,243,255,.14);
-      background: rgba(255,255,255,.05);
-      color: var(--text);
-    }
-    .cta-row{display:flex; gap:10px; align-items:center; justify-content:flex-end}
-    .btn{
-      display:inline-flex; align-items:center; justify-content:center; gap:10px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(236,243,255,.14);
-      background: rgba(255,255,255,.06);
-      color: var(--text);
-      cursor:pointer;
-      transition: transform .12s ease, background .18s ease, border-color .18s ease;
-      user-select:none;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing:.2px;
-      box-shadow: 0 8px 20px rgba(0,0,0,.25);
-    }
-    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.08); border-color: rgba(236,243,255,.20);}
-    .btn:active{transform: translateY(0px) scale(.99);}
-    .btn-primary{
-      background: linear-gradient(135deg, rgba(124,255,178,.22), rgba(114,199,255,.18));
-      border-color: rgba(236,243,255,.22);
-    }
-    .btn-primary:hover{background: linear-gradient(135deg, rgba(124,255,178,.28), rgba(114,199,255,.22));}
-    .btn-warn{
-      background: linear-gradient(135deg, rgba(255,211,106,.25), rgba(255,107,107,.10));
-      border-color: rgba(255,211,106,.25);
-    }
-    .icon{
-      width:16px; height:16px; display:inline-block;
-    }
-    .hero{
-      padding: 44px 0 18px;
-    }
-    .hero-grid{
-      display:grid;
-      grid-template-columns: 1.25fr .85fr;
-      gap: 26px;
-      align-items: start;
-    }
-    @media (max-width: 980px){
-      .hero-grid{grid-template-columns: 1fr; gap: 18px;}
-      nav{display:none}
-      .cta-row{width:100%}
-      .brand{min-width: unset;}
-    }
-    .headline{
-      padding: 18px 0;
-    }
-    .kicker{
-      display:inline-flex; align-items:center; gap:10px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.05);
-      border: 1px solid rgba(236,243,255,.12);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .25px;
-    }
-    .kicker .dot{
-      width:10px; height:10px; border-radius:99px;
-      background: radial-gradient(circle at 30% 30%, var(--accent), rgba(124,255,178,.2));
-      box-shadow: 0 0 0 3px rgba(124,255,178,.10);
-    }
-    h2{
-      margin: 14px 0 10px;
-      font-size: clamp(28px, 3.4vw, 44px);
-      letter-spacing: -.4px;
-      line-height: 1.08;
-    }
-    .sub{
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.55;
-      max-width: 62ch;
-    }
-    .proof-strip{
-      display:flex; flex-wrap:wrap; gap:10px;
-      margin-top: 14px;
-    }
-    .pill{
-      display:inline-flex; align-items:center; gap:10px;
-      padding: 10px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(236,243,255,.12);
-      background: rgba(255,255,255,.05);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .pill b{color: var(--text)}
-    .card{
-      border: 1px solid rgba(236,243,255,.12);
-      background: rgba(255,255,255,.05);
-      border-radius: var(--radius2);
-      box-shadow: var(--shadow);
-    }
-    .profile{
-      padding: 18px;
-      position: relative;
-      overflow:hidden;
-    }
-    .profile::before{
-      content:"";
-      position:absolute; inset:-2px;
-      background: radial-gradient(520px 220px at 40% 0%, rgba(114,199,255,.20), transparent 60%),
-                  radial-gradient(520px 260px at 90% 30%, rgba(124,255,178,.16), transparent 65%);
-      pointer-events:none;
-      opacity:.9;
-    }
-    .profile-inner{position:relative; z-index:1}
-    .avatar{
-      display:flex; align-items:center; gap:14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(236,243,255,.10);
-      margin-bottom: 14px;
-    }
-    .avatar img{
-      width:72px; height:72px; border-radius: 18px;
-      object-fit: cover;
-      border: 1px solid rgba(236,243,255,.18);
-      box-shadow: 0 10px 28px rgba(0,0,0,.35);
-      background: rgba(255,255,255,.06);
-    }
-    .avatar .meta{min-width:0}
-    .avatar .meta .name{
-      font-weight: 900;
-      letter-spacing:.2px;
-      margin:0;
-      font-size: 16px;
-      line-height:1.2;
-    }
-    .avatar .meta .role{
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 12.5px;
-      line-height: 1.35;
-    }
-    .panel{
-      display:grid;
-      gap:12px;
-    }
-    .mini{
-      padding: 12px;
-      border-radius: 16px;
-      border: 1px solid rgba(236,243,255,.12);
-      background: rgba(255,255,255,.05);
-    }
-    .mini h3{
-      margin:0 0 6px;
-      font-size: 13px;
-      letter-spacing:.2px;
-    }
-    .mini p{
-      margin:0;
-      color: var(--muted);
-      font-size: 12.5px;
-      line-height: 1.5;
-    }
-
-    .urgency{
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 18px;
-      border: 1px solid rgba(255,211,106,.26);
-      background: linear-gradient(135deg, rgba(255,211,106,.14), rgba(255,107,107,.08));
-    }
-    .urgency-row{
-      display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;
-    }
-    .urgency strong{display:block; font-size: 13px; letter-spacing:.2px;}
-    .urgency .muted{color: rgba(236,243,255,.72); font-size: 12.5px; line-height:1.45; margin-top:4px;}
-    .timer{
-      display:flex; gap:10px; align-items:center; justify-content:flex-end;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(236,243,255,.12);
-      background: rgba(7,11,20,.45);
-      font-family: var(--mono);
-      font-size: 12.5px;
-      letter-spacing:.5px;
-      min-width: 208px;
-    }
-    .timer .label{color: rgba(236,243,255,.72); font-family: var(--sans); font-weight: 800; letter-spacing:.2px; font-size:12px;}
-    .timer b{color: var(--text); font-weight: 900;}
-
-    .section{
-      padding: 34px 0;
-    }
-    .section h3.section-title{
-      margin:0 0 10px;
-      font-size: 18px;
-      letter-spacing: -.1px;
-    }
-    .section p.section-sub{
-      margin:0 0 18px;
-      color: var(--muted);
-      line-height: 1.6;
-      max-width: 75ch;
-    }
-    .grid-3{
-      display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    @media (max-width: 980px){
-      .grid-3{grid-template-columns: 1fr; }
-    }
-    .feature{
-      padding: 16px;
-      border-radius: 18px;
-      border: 1px solid rgba(236,243,255,.12);
-      background: rgba(255,255,255,.05);
-      box-shadow: 0 10px 30px rgba(0,0,0,.22);
-      min-height: 140px;
-      position:relative;
-      overflow:hidden;
-    }
-    .feature::after{
-      content:"";
-      position:absolute; inset:-2px;
-      background: radial-gradient(380px 180px at 20% -20%, rgba(124,255,178,.18), transparent 60%),
-                  radial-gradient(420px 220px at 110% 20%, rgba(114,199,255,.14), transparent 60%);
-      opacity:.45;
-      pointer-events:none;
-    }
-    .feature > *{position:relative; z-index:1}
-    .feature h4{
-      margin: 0 0 8px;
-      font-size: 14px;
-      letter-spacing:.2px;
-    }
-    .feature p{
-      margin:0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.55;
-    }
-    .feature .tag{
-      display:inline-flex; align-items:center; gap:8px;
-      margin-top: 12px;
-      font-size: 12px;
-      color: rgba(236,243,255,.78);
-      border: 1px solid rgba(236,243,255,.12);
-      background: rgba(7,11,20,.35);
-      padding: 8px 10px;
-      border-radius: 999px;
-      font-weight: 800;
-    }
-    .tag .spark{
-      width: 8px; height: 8px; border-radius: 99px;
-      background: radial-gradient(circle at 30% 30%, var(--accent2), rgba(114,199,255,.2));
-      box-shadow: 0 0 0 3px rgba(114,199,255,.12);
-    }
-
-    .offer-wrap{
-      display:grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 16px;
-      align-items:start;
-    }
-    @media (max-width: 980px){
-      .offer-wrap{grid-template-columns:1fr}
-    }
-    .offer-card{
-      padding: 18px;
-      border-radius: var(--radius2);
-      border: 1px solid rgba(236,243,255,.12);
-      background: rgba(255,255,255,.05);
-      box-shadow: var(--shadow);
-      position:relative;
-      overflow:hidden;
-    }
-    .offer-card::before{
-      content:"";
-      position:absolute; inset:-2px;
-      background: radial-gradient(600px 300px at 10% 0%, rgba(255,211,106,.14), transparent 60%),
-                  radial-gradient(620px 280px at 90% 25%, rgba(124,255,178,.12), transparent 65%);
-      pointer-events:none;
-      opacity:.65;
-    }
-    .offer-card > *{position:relative; z-index:1}
-    .offer-head{
-      display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(236,243,255,.10);
-      margin-bottom: 12px;
-    }
-    .offer-head h4{margin:0; font-size: 16px}
-    .badge{
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: .3px;
-      padding: 8px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(236,243,255,.14);
-      background: rgba(7,11,20,.35);
-      color: rgba(236,243,255,.88);
-      white-space:nowrap;
-    }
-    .badge.badge-hot{
-      border-color: rgba(255,211,106,.25);
-      background: linear-gradient(135deg, rgba(255,211,106,.18), rgba(255,107,107,.08));
-    }
-    ul.clean{
-      margin: 0;
-      padding-left: 16px;
-      color: var(--muted);
-      line-height: 1.6;
-      font-size: 13px;
-    }
-    ul.clean li{margin: 8px 0}
-    .anchor{
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 16px;
-      border: 1px dashed rgba(124,255,178,.28);
-      background: rgba(124,255,178,.08);
-      color: rgba(236,243,255,.88);
-      font-size: 13px;
-      line-height: 1.55;
-    }
-    .anchor b{color: var(--text)}
-    .lead{
-      padding: 18px;
-    }
-    .lead h4{margin:0 0 8px; font-size: 16px}
-    .lead p{margin:0 0 14px; color: var(--muted); font-size:13px; line-height:1.55}
-    .form{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    @media (max-width: 640px){
-      .form{grid-template-columns:1fr}
-    }
-    .field{
-      display:flex; flex-direction:column; gap:6px;
-    }
-    .field.full{grid-column: 1/-1;}
-    label{
-      font-size: 12px;
-      color: rgba(236,243,255,.78);
-      font-weight: 800;
-      letter-spacing: .2px;
-    }
-    input, select, textarea{
-      width:100%;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(236,243,255,.14);
-      background: rgba(7,11,20,.35);
-      color: var(--text);
-      outline:none;
-      transition: border-color .18s ease, transform .12s ease, background .18s ease;
-      font-size: 13px;
-    }
-    textarea{min-height: 96px; resize: vertical}
-    input:focus, select:focus, textarea:focus{
-      border-color: rgba(114,199,255,.36);
-      background: rgba(7,11,20,.48);
-    }
-    .consent{
-      display:flex; gap:10px; align-items:flex-start;
-      grid-column: 1/-1;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(236,243,255,.12);
-      background: rgba(255,255,255,.04);
-      color: var(--muted);
-      font-size: 12.5px;
-      line-height: 1.45;
-    }
-    .consent input{width: 18px; height: 18px; margin-top: 2px;}
-    .actions{
-      grid-column: 1/-1;
-      display:flex; gap:10px; flex-wrap:wrap;
-      margin-top: 6px;
-    }
-    .note{
-      margin-top: 10px;
-      color: rgba(236,243,255,.60);
-      font-size: 12px;
-      line-height: 1.45;
-    }
-    .divider{
-      height: 1px; background: rgba(236,243,255,.10);
-      margin: 18px 0;
-    }
-    .faq{
-      display:grid; gap:10px;
-    }
-    details{
-      border: 1px solid rgba(236,243,255,.12);
-      background: rgba(255,255,255,.04);
-      border-radius: 16px;
-      padding: 12px 12px;
-    }
-    summary{
-      cursor:pointer;
-      font-weight: 900;
-      font-size: 13px;
-      letter-spacing:.2px;
-    }
-    details p{
-      margin:10px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-    footer{
-      padding: 28px 0 34px;
-      border-top: 1px solid rgba(236,243,255,.10);
-      color: rgba(236,243,255,.65);
-      font-size: 12.5px;
-      line-height: 1.55;
-    }
-    .footer-grid{
-      display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
-      align-items:flex-start;
-    }
-    .footer-grid .small{max-width: 78ch}
-    .sticky-cta{
-      position: fixed;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: 14px;
-      z-index: 999;
-      width: min(var(--maxw), calc(100% - 26px));
-      display:flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items:center;
-      padding: 12px 12px;
-      border-radius: 18px;
-      border: 1px solid rgba(236,243,255,.14);
-      background: rgba(7,11,20,.60);
-      backdrop-filter: blur(14px);
-      box-shadow: var(--shadow);
-    }
-    .sticky-cta .left{
-      display:flex; flex-direction:column; gap:2px;
-      min-width: 0;
-    }
-    .sticky-cta .left b{font-size: 13px}
-    .sticky-cta .left span{
-      font-size: 12px; color: rgba(236,243,255,.68);
-      white-space: nowrap; overflow:hidden; text-overflow: ellipsis;
-      max-width: 52vw;
-    }
-    .sticky-cta .right{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
-    .hide{display:none !important}
-
-    /* subtle animations */
-    .reveal{opacity:0; transform: translateY(8px); transition: .5s ease;}
-    .reveal.on{opacity:1; transform: translateY(0);}
-  </style>
-</head>
-
-<body>
-  <!-- CONFIGURAÇÕES RÁPIDAS (edite no JS ao final):
-       - agenda semanal (slots)
-       - próxima disponibilidade
-       - mensagem padrão WhatsApp
-       - textos (áreas de atuação, etc.)
-  -->
-
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <div class="brand-badge" aria-label="Marca">ES</div>
-        <div>
-          <h1>Evandro Soares <small>Consulta Jurídica Estratégica • Brasília/DF</small></h1>
-        </div>
-      </div>
-
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Consulta Jurídica Estratégica | Evandro Soares</title>
+    <meta
+      name="description"
+      content="Consulta jurídica estratégica em Direito Administrativo, Regulatório e Contencioso Cível. Atendimento com clareza, estratégia e próximos passos."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Evandro Soares">
+        <span>ES</span>
+        <strong>Evandro Soares</strong>
+      </a>
       <nav aria-label="Navegação principal">
         <a href="#servicos">Serviços</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#oferta">Consulta</a>
+        <a href="#processo">Como funciona</a>
         <a href="#faq">FAQ</a>
       </nav>
+      <a class="button button-primary header-action" data-whatsapp href="#">WhatsApp</a>
+    </header>
 
-      <div class="cta-row">
-        <a class="btn btn-primary" id="btnContrateTop" href="#oferta" title="Ir para contratação">
-          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.35-9.5-8.5C.6 9.2 2.5 6 6 6c2 0 3.2 1.2 4 2 0.8-0.8 2-2 4-2 3.5 0 5.4 3.2 3.5 6.5C19 16.65 12 21 12 21Z" stroke="currentColor" stroke-width="1.7"/></svg>
-          Contrate agora
-        </a>
-        <a class="btn" id="btnWhatsTop" href="#" title="Abrir WhatsApp">
-          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M20 11.4a8.4 8.4 0 0 1-12.9 7.2L4 19l.5-3.2A8.4 8.4 0 1 1 20 11.4Z" stroke="currentColor" stroke-width="1.7"/><path d="M8.7 8.8c.2-.5.4-.5.6-.5h.5c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4 0 .5l-.4.6c-.1.1-.1.3 0 .4.4.8 1.2 1.6 2 2 .1.1.3 0 .4 0l.6-.4c.1-.1.3-.1.5 0l1.4.6c.3.1.4.3.4.5v.5c0 .2 0 .4-.5.6-.6.3-1.7.3-3.1-.2-1.4-.6-2.9-1.8-4.1-3.6-1.2-1.8-1.2-3-.9-3.6Z" fill="currentColor" opacity=".85"/></svg>
-          WhatsApp
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="headline reveal">
-          <div class="kicker">
-            <span class="dot"></span>
-            Atendimento objetivo • Estratégia • Segurança jurídica
-          </div>
-
-          <h2>Consulta jurídica pública com foco em decisão rápida, risco calculado e execução.</h2>
-          <p class="sub">
-            Você não precisa de “mais informação”. Precisa de um <b>plano</b>: o que fazer agora, o que evitar, e quais
-            passos geram resultado jurídico com o menor custo de tempo e retrabalho.
+    <main id="inicio">
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Advogado, professor e consultor em Brasília/DF</p>
+          <h1>Consulta jurídica estratégica para decidir com segurança.</h1>
+          <p class="hero-text">
+            Orientação clara em Direito Administrativo, Regulatório e Contencioso Cível para quem precisa entender riscos,
+            caminhos possíveis e próximos passos antes de agir.
           </p>
-
-          <div class="proof-strip">
-            <div class="pill"><b>Direito Administrativo</b> • licitações e contratos</div>
-            <div class="pill"><b>Direito Regulatório</b> • inovação e compliance</div>
-            <div class="pill"><b>Contencioso Cível</b> • estratégia processual</div>
-            <div class="pill"><b>Mediação</b> • construção de acordos</div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#triagem">Solicitar triagem</a>
+            <a class="button button-secondary" href="#servicos">Ver áreas atendidas</a>
           </div>
-
-          <div class="urgency" aria-live="polite">
-            <div class="urgency-row">
-              <div>
-                <strong>Agenda com vagas limitadas nesta semana</strong>
-                <div class="muted">
-                  Para preservar qualidade, atendo um número reduzido de consultas por ciclo.
-                  <span id="slotsText"></span>
-                </div>
-              </div>
-              <div class="timer" title="Contagem para a próxima janela de atendimento">
-                <span class="label">Próxima janela:</span>
-                <span><b id="countdown">--:--:--</b></span>
-              </div>
-            </div>
+          <div class="proof-row" aria-label="Diferenciais">
+            <span>Doutorado em Direito</span>
+            <span>Atuação desde 2018</span>
+            <span>Foco em estratégia e execução</span>
           </div>
         </div>
 
-        <aside class="card profile reveal" aria-label="Perfil profissional">
-          <div class="profile-inner">
-            <div class="avatar">
-              <!-- FOTO: coloque o arquivo "Foto Evandro 2.jpeg" na mesma pasta deste HTML -->
-              <img src="Foto Evandro 2.jpeg" alt="Foto de Evandro Soares" />
-              <div class="meta">
-                <p class="name">Evandro da Silva Soares</p>
-                <p class="role">Advogado • Professor • Consultor • Ênfase em Direito Administrativo, Regulatório e Cível</p>
-              </div>
-            </div>
+        <aside class="conversion-panel" aria-label="Consulta jurídica">
+          <div class="panel-status">Agenda da semana</div>
+          <h2>Triagem inicial pelo WhatsApp</h2>
+          <p>
+            Envie seu caso com tema, prazo e objetivo. A resposta indica o melhor formato: consulta, nota técnica,
+            parecer ou atuação estratégica.
+          </p>
+          <ul>
+            <li>Mensagem pronta em menos de 1 minuto</li>
+            <li>Contato direto para organizar documentos</li>
+            <li>Atendimento informativo e profissional</li>
+          </ul>
+          <a class="button button-primary button-full" href="#triagem">Começar triagem</a>
+        </aside>
+      </section>
 
-            <div class="panel">
-              <div class="mini">
-                <h3>Autoridade técnica</h3>
-                <p>Doutorado em Direito (Mackenzie) e experiência contínua em consultoria e advocacia desde 2018.</p>
-              </div>
-              <div class="mini">
-                <h3>Abordagem</h3>
-                <p>Diagnóstico, estratégia e execução: parecer objetivo, próximos passos e priorização por risco/impacto.</p>
-              </div>
-              <div class="mini">
-                <h3>Temas frequentes</h3>
-                <p>Licitações/contratos, atuação administrativa, disputas cíveis, mediação e temas regulatórios com tecnologia/IA.</p>
-              </div>
-            </div>
+      <section class="section trust-section">
+        <div class="section-heading">
+          <p class="eyebrow">Quando procurar orientação</p>
+          <h2>Se a decisão envolve risco jurídico, prazo ou exposição, a conversa precisa ser objetiva.</h2>
+        </div>
+        <div class="card-grid three">
+          <article>
+            <h3>Licitações e contratos</h3>
+            <p>Análise de editais, contratos administrativos, impugnações, recursos e riscos de execução.</p>
+          </article>
+          <article>
+            <h3>Regulatório e inovação</h3>
+            <p>Estratégia para temas regulatórios, compliance, tecnologia, IA e ambientes de alta incerteza.</p>
+          </article>
+          <article>
+            <h3>Contencioso cível</h3>
+            <p>Leitura estratégica de disputas, mediação, acordos, peças e caminhos para reduzir exposição.</p>
+          </article>
+        </div>
+      </section>
 
-            <div class="divider"></div>
-
-            <div class="actions">
-              <button class="btn btn-primary" id="btnContratePerfil" type="button">
-                <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M7 7h10M7 12h10M7 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                Quero contratar agora
-              </button>
-              <a class="btn" id="btnEmailPerfil" href="#" title="Enviar e-mail">
-                <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                E-mail
-              </a>
-            </div>
-
-            <p class="note">
-              Publicidade informativa. Não há promessa de resultado. Honorários e escopo são definidos conforme o caso concreto.
+      <section class="section service-section" id="servicos">
+        <div class="split">
+          <div>
+            <p class="eyebrow">O que você recebe</p>
+            <h2>Uma consulta para sair com clareza, não com mais dúvidas.</h2>
+            <p class="muted">
+              A proposta é transformar fatos, documentos e urgências em um plano compreensível: o que importa, quais
+              riscos existem e qual movimento faz sentido agora.
             </p>
           </div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="servicos" class="section">
-      <div class="container">
-        <h3 class="section-title reveal">O que você recebe na consulta</h3>
-        <p class="section-sub reveal">
-          Uma consulta bem conduzida não é “conversa”. É entrega: clareza, estratégia e redução de risco.
-        </p>
-
-        <div class="grid-3">
-          <div class="feature reveal">
-            <h4>1) Diagnóstico e enquadramento do problema</h4>
-            <p>Identifico o núcleo jurídico, o que é ruído e o que altera (de fato) o desfecho e o custo do caso.</p>
-            <div class="tag"><span class="spark"></span>Objetividade com método</div>
-          </div>
-
-          <div class="feature reveal">
-            <h4>2) Plano de ação com próximos passos</h4>
-            <p>Checklist prático: documentos, prazos, riscos e qual decisão tomar primeiro para ganhar tempo e controle.</p>
-            <div class="tag"><span class="spark"></span>Execução orientada</div>
-          </div>
-
-          <div class="feature reveal">
-            <h4>3) Estratégia de disputa ou acordo</h4>
-            <p>Quando vale litigar, quando compor, e como estruturar a narrativa (administrativa ou judicial) com segurança.</p>
-            <div class="tag"><span class="spark"></span>Risco calculado</div>
+          <div class="deliverables">
+            <article>
+              <span>01</span>
+              <h3>Diagnóstico do cenário</h3>
+              <p>Organização dos fatos, documentos, prazos e pontos críticos do caso.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Estratégia jurídica</h3>
+              <p>Indicação dos caminhos possíveis com avaliação de risco, custo, urgência e impacto.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Próximos passos</h3>
+              <p>Direcionamento prático para consulta, parecer, nota técnica, negociação ou atuação judicial.</p>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="como-funciona" class="section">
-      <div class="container offer-wrap">
-        <div class="offer-card reveal">
-          <div class="offer-head">
-            <h4>Como funciona (simples e rápido)</h4>
-            <span class="badge">Atendimento remoto ou presencial (Brasília/DF)</span>
-          </div>
-          <ul class="clean">
-            <li><b>Você preenche</b> o formulário com um resumo e documentos essenciais.</li>
-            <li><b>Eu confirmo</b> a janela de atendimento e o melhor formato (consulta, nota técnica, parecer, estratégia).</li>
-            <li><b>Você sai</b> com um plano: o que fazer, em que ordem e com quais cuidados.</li>
-          </ul>
-
-          <div class="anchor">
-            <b>Ancoragem de valor (sem mercantilização):</b> o custo de uma decisão errada costuma ser maior do que o custo
-            de uma decisão bem fundamentada e executável. A consulta é desenhada para <b>reduzir retrabalho</b>, <b>prazo</b> e <b>exposição</b>.
-          </div>
-
-          <p class="note">
-            Importante: não realizo “milagre jurídico”. Atuo com técnica, diligência e transparência, conforme o caso concreto.
-          </p>
+      <section class="section process-section" id="processo">
+        <div class="section-heading narrow">
+          <p class="eyebrow">Como funciona</p>
+          <h2>Fluxo simples para preservar tempo e qualidade técnica.</h2>
         </div>
+        <div class="timeline">
+          <article>
+            <strong>1</strong>
+            <h3>Você envia a triagem</h3>
+            <p>Informe área, urgência, resumo do caso e melhor contato.</p>
+          </article>
+          <article>
+            <strong>2</strong>
+            <h3>Eu avalio o melhor formato</h3>
+            <p>Confirmo se o caso pede consulta, parecer, nota técnica ou atuação específica.</p>
+          </article>
+          <article>
+            <strong>3</strong>
+            <h3>Você recebe orientação</h3>
+            <p>A conversa foca em decisão, risco, documentos necessários e execução.</p>
+          </article>
+        </div>
+      </section>
 
-        <div id="oferta" class="offer-card lead reveal" aria-label="Formulário de contratação">
-          <div class="offer-head">
-            <h4>Contrate agora</h4>
-            <span class="badge badge-hot" id="urgBadge">Vagas desta semana: --</span>
+      <section class="section authority-section">
+        <div class="authority-card">
+          <div>
+            <p class="eyebrow">Autoridade técnica</p>
+            <h2>Experiência acadêmica e prática para temas complexos.</h2>
           </div>
+          <div class="authority-copy">
+            <p>
+              Doutorado em Direito pela Mackenzie e experiência contínua em consultoria e advocacia desde 2018, com
+              ênfase em Direito Administrativo, Regulatório e Cível.
+            </p>
+            <p>
+              Atuação voltada a diagnóstico, estratégia e execução: parecer objetivo, priorização por risco e impacto,
+              e linguagem clara para apoiar decisões.
+            </p>
+          </div>
+        </div>
+      </section>
 
+      <section class="section lead-section" id="triagem">
+        <div class="lead-copy">
+          <p class="eyebrow">Contrate com clareza</p>
+          <h2>Solicite uma triagem inicial.</h2>
           <p>
-            Preencha abaixo. Ao enviar, você será direcionado ao WhatsApp com a mensagem pronta.
-            Se preferir, use o botão de e-mail.
+            Preencha os dados abaixo. Ao enviar, o WhatsApp abre com a mensagem pronta para agilizar seu atendimento.
           </p>
-
-          <form class="form" id="leadForm">
-            <div class="field">
-              <label for="nome">Nome</label>
-              <input id="nome" name="nome" autocomplete="name" required placeholder="Seu nome completo" />
-            </div>
-
-            <div class="field">
-              <label for="telefone">Telefone (com DDD)</label>
-              <input id="telefone" name="telefone" inputmode="tel" required placeholder="(61) 9xxxx-xxxx" />
-            </div>
-
-            <div class="field">
-              <label for="email">E-mail</label>
-              <input id="email" name="email" type="email" autocomplete="email" required placeholder="seu@email.com" />
-            </div>
-
-            <div class="field">
-              <label for="area">Tema principal</label>
-              <select id="area" name="area" required>
-                <option value="" selected disabled>Selecione…</option>
-                <option>Direito Administrativo (licitações/contratos/atos)</option>
-                <option>Direito Regulatório / Inovação / Compliance</option>
-                <option>Contencioso Cível (estratégia e peças)</option>
-                <option>Mediação / Conciliação / Acordo</option>
-                <option>Outro (descrever abaixo)</option>
-              </select>
-            </div>
-
-            <div class="field full">
-              <label for="resumo">Resumo do caso (objetivo)</label>
-              <textarea id="resumo" name="resumo" required placeholder="Em 6–10 linhas: o que ocorreu, o que você precisa decidir agora, prazos e documentos que você tem."></textarea>
-            </div>
-
-            <div class="consent">
-              <input id="consent" type="checkbox" required />
-              <div>
-                <b>Consentimento (LGPD):</b> autorizo o contato para tratar desta solicitação e o uso dos dados apenas para retorno
-                e prestação de serviços jurídicos correlatos.
-              </div>
-            </div>
-
-            <div class="actions">
-              <button class="btn btn-primary" type="submit" id="btnSubmit">
-                <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M22 2 11 13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M22 2 15 22l-4-9-9-4L22 2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-                Enviar e ir para o WhatsApp
-              </button>
-
-              <button class="btn" type="button" id="btnEmail">
-                <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                Enviar por e-mail
-              </button>
-            </div>
-
-            <div class="note" id="complianceNote">
-              Nota: as informações iniciais servem para triagem e organização da consulta. O encaminhamento técnico e eventual atuação
-              dependem do caso concreto e da documentação apresentada.
-            </div>
-          </form>
-
-          <div class="divider"></div>
-
-          <div class="faq" id="faq">
-            <details>
-              <summary>Em quanto tempo consigo atendimento?</summary>
-              <p>Depende da agenda da semana. A página mostra a próxima janela e o número de vagas configuradas. Em casos urgentes, descreva o prazo no resumo para avaliação de encaixe.</p>
-            </details>
-            <details>
-              <summary>Você garante resultado?</summary>
-              <p>Não. Atuação jurídica é obrigação de meio, com técnica, diligência e transparência — sem promessa de êxito.</p>
-            </details>
-            <details>
-              <summary>Como são definidos honorários?</summary>
-              <p>Após a triagem e definição do escopo. A proposta é informada com clareza (entregáveis, prazo, formato e condições).</p>
-            </details>
+          <div class="contact-box">
+            <strong>Contato direto</strong>
+            <span>WhatsApp: <a data-whatsapp href="#">+55 61 99967-4402</a></span>
+            <span>E-mail: <a data-email href="#">evandrossoares@terra.com.br</a></span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <h3 class="section-title reveal">Para quem esta consulta costuma funcionar melhor</h3>
-        <p class="section-sub reveal">Quando há decisão a ser tomada e o custo do erro é alto (tempo, risco, exposição, retrabalho).</p>
+        <form class="lead-form" id="leadForm">
+          <div class="form-row">
+            <label>
+              Nome
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Seu nome completo" required />
+            </label>
+            <label>
+              WhatsApp
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required />
+            </label>
+          </div>
+          <label>
+            E-mail
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="seu@email.com" required />
+          </label>
+          <label>
+            Área principal
+            <select id="area" name="area" required>
+              <option value="">Selecione uma área</option>
+              <option>Direito Administrativo: licitações, contratos ou atos administrativos</option>
+              <option>Direito Regulatório, inovação ou compliance</option>
+              <option>Contencioso Cível, mediação ou acordo</option>
+              <option>Outro tema jurídico</option>
+            </select>
+          </label>
+          <label>
+            Urgência
+            <select id="urgency" name="urgency" required>
+              <option value="">Selecione a urgência</option>
+              <option>Tenho prazo nas próximas 24 horas</option>
+              <option>Tenho prazo nesta semana</option>
+              <option>Quero orientação preventiva</option>
+              <option>Ainda estou organizando documentos</option>
+            </select>
+          </label>
+          <label>
+            Resumo do caso
+            <textarea
+              id="summary"
+              name="summary"
+              rows="5"
+              placeholder="Descreva o contexto, prazo, documentos existentes e o que você precisa decidir."
+              required
+            ></textarea>
+          </label>
+          <label class="check">
+            <input id="consent" name="consent" type="checkbox" required />
+            <span>Autorizo contato para tratar desta solicitação e organizar eventual prestação de serviços jurídicos.</span>
+          </label>
+          <button class="button button-primary button-full" type="submit">Enviar e abrir WhatsApp</button>
+          <button class="button button-secondary button-full" type="button" id="emailButton">Enviar por e-mail</button>
+          <p class="form-note" id="formNote">As informações iniciais servem para triagem. A atuação depende de análise e contratação específica.</p>
+        </form>
+      </section>
 
-        <div class="grid-3">
-          <div class="feature reveal">
-            <h4>Gestores e servidores</h4>
-            <p>Tomada de decisão em atos, contratos, processos internos, diligências e resposta a órgãos de controle.</p>
-            <div class="tag"><span class="spark"></span>Administração pública</div>
-          </div>
-          <div class="feature reveal">
-            <h4>Empresas e empreendedores</h4>
-            <p>Estratégia regulatória, prevenção de litígios, estruturação de contratos e gestão de risco.</p>
-            <div class="tag"><span class="spark"></span>Prevenção e governança</div>
-          </div>
-          <div class="feature reveal">
-            <h4>Pessoas físicas</h4>
-            <p>Planejamento de contencioso cível: narrativa, provas, prazos e melhor caminho (acordo vs. processo).</p>
-            <div class="tag"><span class="spark"></span>Clareza e direção</div>
-          </div>
+      <section class="section faq-section" id="faq">
+        <div class="section-heading narrow">
+          <p class="eyebrow">FAQ</p>
+          <h2>Perguntas frequentes</h2>
         </div>
-      </div>
-    </section>
+        <div class="faq-list">
+          <details>
+            <summary>A triagem já é uma consulta jurídica?</summary>
+            <p>Não. A triagem organiza informações iniciais para avaliar o melhor formato de atendimento.</p>
+          </details>
+          <details>
+            <summary>Quais documentos devo enviar?</summary>
+            <p>Envie o resumo primeiro. Em seguida, serão solicitados apenas os documentos necessários para entender o caso.</p>
+          </details>
+          <details>
+            <summary>Você atende casos urgentes?</summary>
+            <p>Depende da agenda e da complexidade. Informe o prazo no formulário para avaliação de encaixe.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <div class="sticky-cta" aria-label="Ações rápidas">
+      <a class="button button-primary" href="#triagem">Solicitar triagem</a>
+      <a class="button button-secondary" data-whatsapp href="#">WhatsApp</a>
+    </div>
 
     <footer>
-      <div class="container footer-grid">
-        <div class="small">
-          <b>Evandro Soares</b> • Contato: WhatsApp <span id="footerPhone"></span> • E-mail <span id="footerEmail"></span><br/>
-          Publicidade de caráter informativo. Conteúdo meramente geral. Não substitui consulta jurídica com análise integral dos fatos e documentos.
-        </div>
-        <div>
-          <a class="btn btn-primary" href="#oferta">Contrate agora</a>
-        </div>
-      </div>
+      <p>
+        <strong>Evandro Soares</strong><br />
+        Publicidade de caráter informativo. Conteúdo geral não substitui consulta jurídica com análise integral dos fatos e documentos.
+      </p>
+      <a href="#inicio">Voltar ao topo</a>
     </footer>
 
-    <div class="sticky-cta" id="stickyCta" role="region" aria-label="Chamada fixa">
-      <div class="left">
-        <b>Pronto para destravar sua decisão?</b>
-        <span id="stickySub">Envie o resumo e receba o plano de ação.</span>
-      </div>
-      <div class="right">
-        <button class="btn btn-primary" id="btnStickyContrate" type="button">Contrate agora</button>
-        <a class="btn" id="btnStickyWhats" href="#">WhatsApp</a>
-      </div>
-    </div>
-  </main>
-
-  <script>
-    /***********************
-     * CONFIGURAÇÕES
-     ***********************/
-    const CONFIG = {
-      nomeProfissional: "Evandro Soares",
-      whatsappNumberE164: "5561999674402", // +55 61 99967-4402
-      email: "evandrossoares@terra.com.br",
-
-      // Escassez (evite falsear): coloque um número real de vagas por semana.
-      weeklySlotsTotal: 6,
-      weeklySlotsRemaining: 3,
-
-      // Próxima janela de atendimento (ajuste conforme sua rotina)
-      nextWindowISO: "2026-02-06T14:00:00-03:00", // AAAA-MM-DDTHH:mm:ss-03:00
-
-      // Textos de urgência (informativos, sem prometer resultado)
-      urgencyTextSuffix: " Recomenda-se enviar o formulário antes do encerramento da janela para triagem.",
-
-      // Mensagem padrão (WhatsApp)
-      waIntro: "Olá, Dr. Evandro. Quero contratar uma consulta jurídica. Seguem os dados para triagem:"
-    };
-
-    /***********************
-     * UTILITÁRIOS
-     ***********************/
-    const $ = (sel) => document.querySelector(sel);
-    const enc = (s) => encodeURIComponent(String(s || "").trim());
-
-    function formatPhoneHuman(e164){
-      // assume BR: 55DDDN...
-      const m = String(e164).match(/^55(\d{2})(\d{5})(\d{4})$/);
-      if(!m) return "+" + e164;
-      return `(+55 ${m[1]}) ${m[2]}-${m[3]}`;
-    }
-
-    function waLink(message){
-      return `https://wa.me/${CONFIG.whatsappNumberE164}?text=${enc(message)}`;
-    }
-
-    function mailtoLink(subject, body){
-      return `mailto:${CONFIG.email}?subject=${enc(subject)}&body=${enc(body)}`;
-    }
-
-    function buildMessage(data){
-      const lines = [
-        CONFIG.waIntro,
-        "",
-        `Nome: ${data.nome}`,
-        `Telefone: ${data.telefone}`,
-        `E-mail: ${data.email}`,
-        `Tema: ${data.area}`,
-        "",
-        "Resumo do caso:",
-        data.resumo,
-        "",
-        "Preferência de atendimento: ( ) remoto  ( ) presencial",
-        "Prazo relevante (se houver): ____/____/____",
-      ];
-      return lines.join("\n");
-    }
-
-    function setLinks(){
-      const msg = "Olá, Dr. Evandro. Gostaria de informações para contratar uma consulta jurídica (tema e agenda).";
-      $("#btnWhatsTop").href = waLink(msg);
-      $("#btnStickyWhats").href = waLink(msg);
-
-      $("#btnEmailPerfil").href = mailtoLink(
-        "Solicitação de consulta jurídica — agendamento",
-        "Olá, Dr. Evandro.\n\nGostaria de solicitar uma consulta jurídica. Tema: ____.\nPrazo relevante: ____.\n\nAtenciosamente,\n"
-      );
-      $("#footerPhone").textContent = formatPhoneHuman(CONFIG.whatsappNumberE164);
-      $("#footerEmail").textContent = CONFIG.email;
-    }
-
-    /***********************
-     * CONTAGEM REGRESSIVA
-     ***********************/
-    function startCountdown(){
-      const target = new Date(CONFIG.nextWindowISO).getTime();
-      const el = $("#countdown");
-
-      function tick(){
-        const now = Date.now();
-        let diff = Math.max(0, target - now);
-
-        const h = Math.floor(diff / 3600000);
-        diff -= h * 3600000;
-        const m = Math.floor(diff / 60000);
-        diff -= m * 60000;
-        const s = Math.floor(diff / 1000);
-
-        const hh = String(h).padStart(2,"0");
-        const mm = String(m).padStart(2,"0");
-        const ss = String(s).padStart(2,"0");
-
-        el.textContent = `${hh}:${mm}:${ss}`;
-
-        // Se passou, muda o texto para “em atualização”
-        if(target - now <= 0){
-          el.textContent = "em atualização";
-        }
-      }
-      tick();
-      setInterval(tick, 1000);
-    }
-
-    /***********************
-     * ESCASSEZ (INFORMATIVA)
-     ***********************/
-    function updateScarcity(){
-      const remain = Math.max(0, CONFIG.weeklySlotsRemaining);
-      $("#urgBadge").textContent = `Vagas desta semana: ${remain}/${CONFIG.weeklySlotsTotal}`;
-      $("#slotsText").textContent = ` Vagas restantes: ${remain}/${CONFIG.weeklySlotsTotal}.${CONFIG.urgencyTextSuffix}`;
-      $("#stickySub").textContent = remain > 0
-        ? `Vagas restantes nesta semana: ${remain}/${CONFIG.weeklySlotsTotal}.`
-        : "Agenda cheia nesta semana. Envie mesmo assim para fila/encaixe, se possível.";
-    }
-
-    /***********************
-     * FORMULÁRIO -> WHATSAPP / E-MAIL
-     ***********************/
-    function wireForm(){
-      const form = $("#leadForm");
-      const btnEmail = $("#btnEmail");
-
-      function getData(){
-        return {
-          nome: $("#nome").value.trim(),
-          telefone: $("#telefone").value.trim(),
-          email: $("#email").value.trim(),
-          area: $("#area").value,
-          resumo: $("#resumo").value.trim()
-        };
-      }
-
-      function validateBasic(data){
-        if(!data.nome || !data.telefone || !data.email || !data.area || !data.resumo) return false;
-        if(!$("#consent").checked) return false;
-        return true;
-      }
-
-      form.addEventListener("submit", (e)=>{
-        e.preventDefault();
-        const data = getData();
-        if(!validateBasic(data)){
-          alert("Por favor, preencha todos os campos e marque o consentimento.");
-          return;
-        }
-        const message = buildMessage(data);
-        window.open(waLink(message), "_blank", "noopener,noreferrer");
-      });
-
-      btnEmail.addEventListener("click", ()=>{
-        const data = getData();
-        if(!validateBasic(data)){
-          alert("Por favor, preencha todos os campos e marque o consentimento.");
-          return;
-        }
-        const subject = "Solicitação de consulta jurídica — triagem e agendamento";
-        const body = buildMessage(data).replace(CONFIG.waIntro, "Olá, Dr. Evandro.\n\nQuero contratar uma consulta jurídica. Seguem os dados para triagem:");
-        window.location.href = mailtoLink(subject, body);
-      });
-    }
-
-    /***********************
-     * CTAs -> rolagem suave
-     ***********************/
-    function wireCtas(){
-      const goOffer = () => document.querySelector("#oferta").scrollIntoView({behavior:"smooth", block:"start"});
-      $("#btnContratePerfil").addEventListener("click", goOffer);
-      $("#btnStickyContrate").addEventListener("click", goOffer);
-      $("#btnContrateTop").addEventListener("click", (e)=>{ /* anchor */ });
-    }
-
-    /***********************
-     * REVEAL ON SCROLL
-     ***********************/
-    function wireReveal(){
-      const els = Array.from(document.querySelectorAll(".reveal"));
-      const io = new IntersectionObserver((entries)=>{
-        entries.forEach(en=>{
-          if(en.isIntersecting) en.target.classList.add("on");
-        });
-      }, {threshold: 0.12});
-      els.forEach(el=>io.observe(el));
-    }
-
-    /***********************
-     * INICIALIZAÇÃO
-     ***********************/
-    (function init(){
-      setLinks();
-      updateScarcity();
-      startCountdown();
-      wireForm();
-      wireCtas();
-      wireReveal();
-    })();
-  </script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
